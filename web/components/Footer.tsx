@@ -28,7 +28,7 @@ export default function Footer() {
           </nav>
           <div>
             <h2><Link href="/contact">Contact us</Link></h2>
-            <ul>
+            <ul className="site-footer-contact">
               <li><a href="mailto:info@sunajo.com">info@sunajo.com</a></li>
               <li><a href="tel:+917010437899">+91 70104 37899</a></li>
             </ul>

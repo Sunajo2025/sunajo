@@ -4,7 +4,7 @@ import { X, Linkedin, Instagram } from 'lucide-react';
 
 export default function CalendlyHeroSection() {
   return (
-    <section className="relative h-80 md:h-90 lg:h-100 w-full flex items-end overflow-hidden text-white">
+    <section className="booking-hero relative w-full flex items-end overflow-hidden text-white">
       
       {/* Background with gradient and texture */}
       <div 

@@ -1,5 +1,6 @@
 ﻿import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 
 export default function ContactVisual() {
   return (
@@ -14,10 +15,16 @@ export default function ContactVisual() {
       </div>
       <div className="contact-visual-details">
         <ul className="contact-methods">
-          <li><a href="mailto:info@sunajo.com">info@sunajo.com</a></li>
-          <li><a href="tel:+917010437899">+91 70104 37899</a></li>
+          <li>
+            <a href="mailto:info@sunajo.com"><Mail size={16} aria-hidden="true" />info@sunajo.com</a>
+          </li>
+          <li>
+            <a href="tel:+917010437899"><Phone size={16} aria-hidden="true" />+91 70104 37899</a>
+          </li>
         </ul>
-        <Link href="/calendly" className="site-button">Book a free call</Link>
+        <Link href="/calendly" className="site-button">
+          Book a free call <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </aside>
   );

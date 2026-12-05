@@ -183,6 +183,8 @@ body {
 .site-footer h2 { color: #f4f6ff; font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .site-footer ul { display: grid; gap: .45rem; }
 .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
+.site-footer .site-footer-contact a { text-decoration: none; }
+.site-footer .site-footer-contact a:hover { color: #b9d5f2; }
 .site-socials { gap: 1rem; margin-top: 1rem; }
 .site-socials a { padding: .4rem; }
 .site-footer-bottom { display: flex; gap: .8rem 1.5rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ffffff24; font-size: .875rem; }
@@ -263,12 +265,13 @@ body {
 }
 .home-page .site-nav .site-button:hover { background: var(--home-navy); color: var(--home-white); }
 
+.home-hero, .booking-hero {
+  min-height: clamp(25rem, min(39vw, calc(100svh - 11rem)), 35rem);
+}
 .home-hero {
-  --hero-height: clamp(22rem, calc(100svh - var(--home-header-height) - 7rem), 42rem);
   --hero-top: clamp(2.5rem, 10svh, 7rem);
   position: relative;
   isolation: isolate;
-  min-height: var(--hero-height);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -429,7 +432,7 @@ body {
 }
 
 @media (max-width: 40rem) {
-  .home-hero { --hero-height: 0rem; --hero-top: clamp(1.5rem, 5svh, 3rem); padding-inline: 1rem; }
+  .home-hero { --hero-top: clamp(1.5rem, 5svh, 3rem); padding-inline: 1rem; }
   .home-hero-ribbon { inset-inline-start: 47%; }
   .home-hero-description { margin-top: .8rem; }
   .home-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .7rem; }
@@ -496,9 +499,8 @@ body {
   .home-intro--landing .home-tagline-static { display: block; text-wrap: balance; }
   .home-intro--landing .home-tagline-static br, .home-intro--landing .home-tagline-steps { display: none; }
   .home-intro--landing .home-hero {
-    --hero-height: auto;
     padding: clamp(1.15rem, 5vw, 2.35rem);
-    padding-top: clamp(2.5rem, 8svh, 4.5rem);
+    padding-top: clamp(2rem, 6svh, 3rem);
     border-radius: 0;
   }
   .home-intro--landing .home-hero h1 {
@@ -788,17 +790,12 @@ body {
 .services-page .home-intro::after { display: none; }
 .services-page .home-service-shell { position: static; }
 .services-hero {
-  --hero-height: clamp(21rem, 41vw, 34rem);
-  --hero-top: clamp(3rem, 8vw, 7rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
   justify-content: center;
 }
 .services-hero .home-actions { margin-top: 1.65rem; }
 
 .legal-page .home-intro::after { display: none; }
-.legal-page .legal-hero {
-  --hero-height: clamp(17rem, 28vw, 25rem);
-  padding-block: clamp(2rem, 5vw, 4.5rem);
-}
 .legal-hero .home-hero-copy { max-width: 45rem; }
 .legal-hero .home-hero-description { color: #e0ecfa; }
 .legal-hero .site-button { gap: .6rem; }
@@ -1124,7 +1121,6 @@ body {
   position: relative;
   min-height: 22rem;
   overflow: hidden;
-  border-radius: 1rem;
   background: #edf4fb;
 }
 .product-story {
@@ -1226,8 +1222,7 @@ body {
 
 .careers-page .home-intro::after { display: none; }
 .careers-hero {
-  --hero-height: clamp(24rem, 42vw, 38rem);
-  --hero-top: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
   justify-content: center;
 }
 .careers-hero h1 { font-size: clamp(3rem, 6.15vw, 6.6rem); }
@@ -1315,7 +1310,6 @@ body {
 
 @media (max-width: 48rem) {
   .careers-culture, .careers-roles { grid-template-columns: 1fr; }
-  .careers-hero { --hero-top: 3rem; }
   .careers-work ul { grid-template-columns: 1fr; }
   .careers-work li:first-child { grid-row: auto; }
 }
@@ -1368,8 +1362,9 @@ body {
   min-height: clamp(25rem, 40vw, 34rem);
   margin-top: clamp(1.5rem, 4vw, 3.5rem);
 }
-.about-mission-statement, .about-mission-photo { border-radius: .75rem; overflow: hidden; }
+.about-mission-statement, .about-mission-photo { overflow: hidden; }
 .about-mission-statement {
+  border-radius: .75rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1583,6 +1578,8 @@ body {
 
 .contact-page .home-intro::after { display: none; }
 .contact-section {
+  --home-blue: #17385f;
+  --contact-blue-tint: #eff4fa;
   padding-block: clamp(1rem, 3.4vw, 3.5rem);
   background: var(--home-white);
 }
@@ -1592,7 +1589,7 @@ body {
   gap: 0;
   overflow: hidden;
   padding: clamp(.45rem, 1vw, .85rem);
-  border: 1px solid #0751a022;
+  border: 1px solid #17385f24;
   background: var(--home-white);
 }
 .contact-artwork { display: flex; flex-direction: column; min-width: 0; }
@@ -1616,6 +1613,14 @@ body {
   backdrop-filter: blur(1px);
   pointer-events: none;
 }
+.contact-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/hero-grain.png') repeat;
+  opacity: .36;
+  pointer-events: none;
+}
 .contact-visual-details {
   display: flex;
   flex-wrap: wrap;
@@ -1624,10 +1629,25 @@ body {
   gap: .55rem 1rem;
   padding: .65rem .25rem .15rem;
 }
-.contact-methods { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
-.contact-methods a { color: var(--home-blue); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
-.contact-section .contact-visual-details .site-button { border-color: #0751a044; border-radius: 0; color: var(--home-blue); }
-.contact-visual-details .site-button:hover { background: #e4effb; }
+.contact-methods { display: flex; flex-wrap: wrap; gap: .35rem .75rem; }
+.contact-methods a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding-inline: .55rem;
+  color: var(--home-blue);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .2s, color .2s;
+}
+.contact-methods a svg { flex-shrink: 0; color: var(--home-blue); }
+.contact-methods a:hover { background: var(--contact-blue-tint); color: var(--home-navy); }
+.contact-visual-details a:focus-visible { outline: 2px solid var(--home-blue); outline-offset: 2px; }
+.contact-section .contact-visual-details .site-button { gap: .5rem; border-color: #17385f4d; border-radius: 0; color: var(--home-blue); }
+.contact-visual-details .site-button:hover { background: var(--contact-blue-tint); }
 .contact-section .contact-form {
   display: grid;
   align-content: center;
