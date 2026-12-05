@@ -10,14 +10,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [
-      {
-        source: '/hero-grain.png',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
-        ],
-      },
-    ];
+    return ['/hero-grain.png', '/new-year-sparkle.gif', '/new-year-sparkle-still.gif'].map((source) => ({
+      source,
+      headers: [
+        { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+      ],
+    }));
   },
 };
 

@@ -27,8 +27,9 @@ export default function Navbar() {
       }
     }}>
       <div className="site-shell site-header-inner">
-        <Link href="/" className="site-brand" onClick={() => setOpen(false)}>
+        <Link href="/" className="site-brand site-brand-festive" onClick={() => setOpen(false)}>
           <Image src={logo} alt="Sunajo home" width={120} height={40} preload />
+          <span className="site-brand-star" aria-hidden="true" />
         </Link>
         <button type="button" className="site-menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
           aria-controls="primary-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>

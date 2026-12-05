@@ -4,6 +4,13 @@ import HomeServicesSection from '@/components/home/HomeServicesSection';
 import Navbar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import { createPageMetadata, siteUrl } from '@/lib/seo';
+import { Great_Vibes } from 'next/font/google';
+
+const holidayScript = Great_Vibes({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-holiday-script',
+});
 
 export const metadata = createPageMetadata({
   title: 'IT Consulting & Digital Marketing in Karur',
@@ -51,7 +58,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
       <Navbar />
-      <HomeHeroSection />
+      <HomeHeroSection holidayFontClassName={holidayScript.variable} />
       <HomeServicesSection />
       <ContactSection />
       <Footer />

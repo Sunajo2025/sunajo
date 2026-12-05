@@ -13,7 +13,7 @@ const overview = [
   { title: 'Digital marketing', detail: 'Campaigns, social, and ads', href: '/services' },
 ];
 
-export default function HomeHeroSection() {
+export default function HomeHeroSection({ holidayFontClassName }: { holidayFontClassName: string }) {
   const introRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
 
@@ -55,22 +55,30 @@ export default function HomeHeroSection() {
     };
   }, []);
   return (
-    <section ref={introRef} className="home-intro home-intro--landing" aria-labelledby="home-title" data-stage="0">
+    <section ref={introRef} className={`home-intro home-intro--landing ${holidayFontClassName}`} aria-labelledby="home-title" data-stage="0">
       <div ref={frameRef} className="home-intro-frame">
         <div className="home-hero">
           <div className="home-hero-art" aria-hidden="true">
             <div className="home-hero-ribbon" />
           </div>
-          <div className="home-hero-copy">
-            <h1 id="home-title">
-              <span className="sr-only">Build, automate, and grow.</span>
-              <span className="home-tagline-static" aria-hidden="true">Build, automate,<br />{' '}and grow.</span>
-              <span className="home-tagline-steps" aria-hidden="true">
-                {tagline.map((phrase, index) => <span key={phrase} data-phrase={index}>{phrase}</span>)}
-              </span>
-            </h1>
-            <p className="home-hero-description">
-              Sunajo plans and builds websites and apps, automates repetitive work, and helps businesses reach more customers.
+          <div className="home-holiday-ornaments" aria-hidden="true"><span /><span /></div>
+          <div className="home-hero-top">
+            <div className="home-hero-copy">
+              <h1 id="home-title">
+                <span className="sr-only">Build, automate, and grow.</span>
+                <span className="home-tagline-static" aria-hidden="true">Build, automate,<br />{' '}and grow.</span>
+                <span className="home-tagline-steps" aria-hidden="true">
+                  {tagline.map((phrase, index) => <span key={phrase} data-phrase={index}>{phrase}</span>)}
+                </span>
+              </h1>
+              <p className="home-hero-description">
+                Sunajo plans and builds websites and apps, automates repetitive work, and helps businesses reach more customers.
+              </p>
+            </div>
+            <p className="home-holiday-greeting">
+              <span className="home-holiday-christmas">Merry Christmas</span>
+              <span className="home-holiday-script">Welcome,</span>{' '}
+              <strong>2027</strong>
             </p>
           </div>
           <div className="home-hero-bottom">

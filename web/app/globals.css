@@ -59,6 +59,17 @@ body {
 
 .site-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .site-brand img { width: 7.5rem; height: auto; }
+.site-brand-festive { position: relative; }
+.site-brand-star {
+  position: absolute;
+  inset-block-start: -.12rem;
+  inset-inline-end: -.55rem;
+  width: .72rem;
+  aspect-ratio: 1;
+  background: #ab773e;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+}
 .site-nav { gap: clamp(1.2rem, 3vw, 2.7rem); font-size: .95rem; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--site-accent); }
 .site-menu-toggle { display: none; }
@@ -309,6 +320,110 @@ body {
   background: repeating-linear-gradient(90deg, #163e6922 0 9%, #d1e7fb79 15%, #2772b755 23%, #154578aa 29%, #74addb44 38%);
   box-shadow: inset 2.5rem 0 5rem #bbd9f16e, 0 0 4.5rem #0c2e598c;
   filter: blur(9px);
+}
+.home-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+.home-holiday-greeting {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 29rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem) .7rem;
+  color: #ffebca;
+  text-align: center;
+  text-shadow: 0 2px 14px #0d2c55;
+}
+.home-holiday-greeting::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9% 0;
+  background:
+    url('/new-year-sparkle-still.gif') center / contain no-repeat,
+    radial-gradient(ellipse, #10294c88, transparent 72%);
+  pointer-events: none;
+}
+.home-holiday-christmas {
+  display: block;
+  margin-bottom: .7rem;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.home-holiday-script {
+  display: block;
+  font-family: var(--font-holiday-script), Georgia, cursive;
+  font-size: clamp(3rem, 6vw, 7rem);
+  font-weight: 400;
+  line-height: .96;
+}
+.home-holiday-greeting strong {
+  display: block;
+  margin-top: .35rem;
+  font-family: var(--font-raleway), sans-serif;
+  font-size: clamp(2rem, 3.9vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+.home-holiday-ornaments {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-end: clamp(1rem, 3.5vw, 4rem);
+  width: 4.75rem;
+  height: 5.75rem;
+  pointer-events: none;
+}
+.home-holiday-ornaments span {
+  --ornament-thread: 2.85rem;
+  position: absolute;
+  inset-block-start: var(--ornament-thread);
+  inset-inline-start: 0;
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid #f4d1a88c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, #e9a7a8, #a64b61 45%, #562238 85%);
+}
+.home-holiday-ornaments span::before,
+.home-holiday-ornaments span::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  background: #e8cfa3;
+}
+.home-holiday-ornaments span::before { bottom: 100%; width: 1px; height: var(--ornament-thread); opacity: .65; }
+.home-holiday-ornaments span::after { bottom: 97%; width: .33rem; height: .2rem; }
+.home-holiday-ornaments span + span {
+  --ornament-thread: 1.75rem;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 1.45rem;
+  background: radial-gradient(circle at 30% 24%, #dfeffc, #739ac3 46%, #25496c 85%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-holiday-greeting::before { background-image: url('/new-year-sparkle.gif'), radial-gradient(ellipse, #10294c88, transparent 72%); }
+}
+@media (max-width: 48rem) {
+  .home-hero-top { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .home-holiday-greeting {
+    justify-self: start;
+    width: fit-content;
+    padding: .45rem 1.35rem;
+  }
+  .home-holiday-script, .home-holiday-greeting strong { display: inline; }
+  .home-holiday-script { font-size: clamp(1.95rem, 6.5vw, 3rem); }
+  .home-holiday-christmas { margin-bottom: .35rem; font-size: .68rem; }
+  .home-holiday-greeting strong { font-size: clamp(1.1rem, 3.8vw, 1.6rem); letter-spacing: .1em; }
+  .home-holiday-greeting::before { background-size: 100% 100%, auto; }
+  .home-holiday-ornaments { transform: scale(.65); transform-origin: top right; opacity: .76; }
 }
 .page-loader {
   position: fixed;
