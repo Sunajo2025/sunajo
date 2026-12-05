@@ -4,6 +4,14 @@ import CareersHeroSection from '@/components/careers/CareersHeroSection';
 import CareersContentSection from '@/components/careers/CareersContentSection';
 import NoOpeningsSection from '@/components/careers/NoOpeningsSection';
 import WhyWorkWithUsSection from '@/components/careers/WhyWorkWithUsSection';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'Careers',
+  description:
+    'Explore life at Sunajo and opportunities to work with designers, developers, and marketers building digital products and campaigns.',
+  path: '/careers',
+});
 
 export default function CareersPage() {
   return (

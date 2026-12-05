@@ -8,7 +8,7 @@ export default function ContactHeroSection() {
           <div className="home-hero-ribbon" />
         </div>
         <div className="home-hero-copy">
-          <h1 id="contact-page-title">Contact Sunajo</h1>
+          <h1 id="contact-page-title">Let’s make your next idea real.</h1>
           <p className="home-hero-description">Tell us what you want to build, automate, or improve.</p>
           <div className="home-actions">
             <a href="#contact" className="site-button site-button-primary">Start an inquiry</a>

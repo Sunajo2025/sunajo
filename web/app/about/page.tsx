@@ -5,6 +5,14 @@ import AboutIntroductionSection from '@/components/about/AboutIntroductionSectio
 import AboutContentSection from '@/components/about/AboutContentSection';
 import MissionSection from '@/components/about/MissionSection';
 import LeadershipTeamSection from '@/components/about/LeadershipTeamSection';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'About Our Team',
+  description:
+    'Meet the Sunajo team of designers, engineers, and marketers building useful software, automations, and digital experiences for businesses.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

@@ -8,7 +8,7 @@ export default function ServicesHeroSection() {
           <div className="home-hero-ribbon" />
         </div>
         <div className="home-hero-copy">
-          <h1 id="services-title">Services</h1>
+          <h1 id="services-title">Digital experiences that move you forward.</h1>
           <p className="home-hero-description">
             Build the software your business needs, automate repetitive work, and reach more customers.
           </p>

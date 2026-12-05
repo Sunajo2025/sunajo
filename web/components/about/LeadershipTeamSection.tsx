@@ -3,13 +3,18 @@
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Linkedin, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import gowthaman from '@/public/Team/gowthaman.jpg';
+import harini from '@/public/Team/Harini.jpg';
+import gokul from '@/public/Team/gokul.jpg';
+import kirubha from '@/public/Team/kirubha.png';
+import dharani from '@/public/Team/dharani.jpg';
 
 const leaders = [
-  { name: 'Gowthaman C', shape: 'lobed', image: '/Team/gowthaman.jpg', linkedin: 'https://linkedin.com/in/gowthamanc18' },
-  { name: 'Harini S', shape: 'arch', image: '/Team/Harini.jpg', linkedin: 'https://www.linkedin.com/in/harini-subramaniam-21b192226/' },
-  { name: 'Gokulasigamani N', shape: 'oval', featured: true, image: '/Team/gokul.jpg', linkedin: 'https://linkedin.com/in/gokulasigamani' },
-  { name: 'Kirubhasan', shape: 'shield', image: '/Team/kirubha.png', linkedin: 'https://linkedin.com/in/kirubhasanm' },
-  { name: 'Dharani S.D', shape: 'petal', image: '/Team/dharani.jpg', linkedin: 'https://linkedin.com/in/dharani-subramaniam-645b07358/' },
+  { name: 'Gowthaman C', shape: 'lobed', image: gowthaman, linkedin: 'https://linkedin.com/in/gowthamanc18' },
+  { name: 'Harini S', shape: 'arch', image: harini, linkedin: 'https://www.linkedin.com/in/harini-subramaniam-21b192226/' },
+  { name: 'Gokulasigamani N', shape: 'oval', featured: true, image: gokul, linkedin: 'https://linkedin.com/in/gokulasigamani' },
+  { name: 'Kirubhasan', shape: 'shield', image: kirubha, linkedin: 'https://linkedin.com/in/kirubhasanm' },
+  { name: 'Dharani S.D', shape: 'petal', image: dharani, linkedin: 'https://linkedin.com/in/dharani-subramaniam-645b07358/' },
 ];
 const mobileLeaders = [...leaders.filter((leader) => leader.featured), ...leaders.filter((leader) => !leader.featured)];
 const scrollInterval = 4200;

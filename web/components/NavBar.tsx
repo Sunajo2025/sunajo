@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import logo from '@/public/logo.png';
 
 const links = [
   { href: '/services', label: 'Services' },
@@ -27,7 +28,7 @@ export default function Navbar() {
     }}>
       <div className="site-shell site-header-inner">
         <Link href="/" className="site-brand" onClick={() => setOpen(false)}>
-          <Image src="/logo.png" alt="Sunajo home" width={120} height={40} priority />
+          <Image src={logo} alt="Sunajo home" width={120} height={40} preload />
         </Link>
         <button type="button" className="site-menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
           aria-controls="primary-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>

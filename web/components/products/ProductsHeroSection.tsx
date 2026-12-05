@@ -8,7 +8,7 @@ export default function ProductsHeroSection() {
           <div className="home-hero-ribbon" />
         </div>
         <div className="home-hero-copy">
-          <h1 id="products-title">Products by Sunajo</h1>
+          <h1 id="products-title">Purposeful products for everyday progress.</h1>
           <p className="home-hero-description">
             Bring people together with Epic Aura, and connect communities with support through Karam.
           </p>

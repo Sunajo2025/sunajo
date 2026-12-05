@@ -70,7 +70,7 @@ export default function HomeHeroSection() {
               </span>
             </h1>
             <p className="home-hero-description">
-              Sunajo builds websites and apps, automates repetitive work, and helps businesses reach more customers.
+              Sunajo plans and builds websites and apps, automates repetitive work, and helps businesses reach more customers.
             </p>
           </div>
           <div className="home-hero-bottom">

@@ -8,6 +8,14 @@ import SocialMediaManagementSection from '@/components/services/SocialMediaManag
 import DigitalMarketingSection from '@/components/services/DigitalMarketingSection';
 import AdvertisementCreationSection from '@/components/services/AdvertisementCreationSection';
 import AiAutomationSection from '@/components/services/AiAutomationSection';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'Web Development, AI Automation & Marketing Services',
+  description:
+    'Explore Sunajo’s web and app development, AI automation, SEO, paid advertising, and social media services for businesses in Karur and Tamil Nadu.',
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (

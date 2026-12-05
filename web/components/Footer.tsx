@@ -1,15 +1,18 @@
 ﻿import Image from 'next/image';
 import Link from 'next/link';
 import { Instagram, Linkedin, Twitter } from 'lucide-react';
+import logo from '@/public/logo.png';
+import shoreline from '@/public/footer-shoreline.jpg';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <Image className="site-footer-art" src={shoreline} alt="" fill sizes="100vw" />
       <div className="site-shell">
         <div className="site-footer-grid">
           <div>
             <Link href="/" className="site-brand">
-              <Image src="/logo.png" alt="Sunajo home" width={120} height={40} />
+              <Image src={logo} alt="Sunajo home" width={120} height={40} />
             </Link>
             <p>Software development, AI automation, and digital marketing.</p>
           </div>

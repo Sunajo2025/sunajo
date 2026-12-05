@@ -1,5 +1,7 @@
 ﻿import Image from 'next/image';
 
+import logo from '@/public/logo.png';
+
 export default function PageLoader() {
   return (
     <div className="page-loader" role="status">
@@ -7,7 +9,7 @@ export default function PageLoader() {
         <div className="home-hero-ribbon" />
       </div>
       <div className="page-loader-content" aria-hidden="true">
-        <Image src="/logo.png" alt="" width={120} height={40} />
+        <Image src={logo} alt="" width={120} height={40} loading="eager" />
         <div className="page-loader-track" />
       </div>
       <span className="sr-only">Loading page</span>

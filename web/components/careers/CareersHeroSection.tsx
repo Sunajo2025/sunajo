@@ -6,7 +6,7 @@ export default function CareersHeroSection() {
           <div className="home-hero-ribbon" />
         </div>
         <div className="home-hero-copy">
-          <h1 id="careers-title">Build your career<br />at Sunajo.</h1>
+          <h1 id="careers-title">Do your best work.<br />Build what’s next.</h1>
           <p className="home-hero-description">
             Work alongside designers, developers, and marketers building software and campaigns for real businesses.
           </p>

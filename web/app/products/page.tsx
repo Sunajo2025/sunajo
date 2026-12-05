@@ -3,6 +3,14 @@ import Footer from '@/components/Footer';
 import ProductsHeroSection from '@/components/products/ProductsHeroSection';
 import ProductEpicAuraSection from '@/components/products/ProductEpicAuraSection';
 import ProductKaramSection from '@/components/products/ProductKaramSection';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'Our Products: Epic Aura & Karam',
+  description:
+    'Discover Epic Aura for event planning and Karam for connecting volunteers, organizations, and communities through practical digital tools.',
+  path: '/products',
+});
 
 export default function ProductsPage() {
   return (

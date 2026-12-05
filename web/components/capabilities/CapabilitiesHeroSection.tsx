@@ -8,7 +8,7 @@ export default function CapabilitiesHeroSection() {
           <div className="home-hero-ribbon" />
         </div>
         <div className="home-hero-copy">
-          <h1 id="capabilities-title">Capabilities</h1>
+          <h1 id="capabilities-title">Strategy and technology, made to work together.</h1>
           <p className="home-hero-description">
             Strategy, design, and technology for building digital products and measuring how they perform.
           </p>
