@@ -483,10 +483,65 @@ body {
   .home-hero-ribbon { transition: transform .65s cubic-bezier(.2,.7,.25,1); }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 32rem) and (max-width: 40rem) {
-  .home-intro-frame .home-hero { padding-block: 1.1rem; }
-  .home-hero-bottom { margin-top: 1rem; gap: .8rem; }
-  .home-hero-products { font-size: 1.05rem; }
+@media (max-width: 48rem) {
+  .home-intro--landing::after { display: none; }
+  .home-intro--landing .home-intro-frame { position: static; }
+  .home-intro--landing .home-tagline-static { display: block; text-wrap: balance; }
+  .home-intro--landing .home-tagline-static br, .home-intro--landing .home-tagline-steps { display: none; }
+  .home-intro--landing .home-hero {
+    --hero-height: auto;
+    padding: clamp(1.15rem, 5vw, 2.35rem);
+    padding-top: clamp(2.5rem, 8svh, 4.5rem);
+    border-radius: 0;
+  }
+  .home-intro--landing .home-hero h1 {
+    max-width: 12ch;
+    font-size: clamp(2.25rem, 9vw, 4.15rem);
+    line-height: 1.02;
+  }
+  .home-intro--landing .home-hero-art {
+    transform: none;
+    background:
+      linear-gradient(125deg, #0d2c55 10%, #0c3d76bc 58%, #0751a043),
+      radial-gradient(ellipse at 92% 86%, #86bff2, #0751a0 53%);
+  }
+  .home-intro--landing .home-hero-ribbon { inset: -56% -60% -70% 56%; }
+  .home-intro--landing .home-hero-description { margin-top: .9rem; }
+  .home-intro--landing .home-hero-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.35rem;
+  }
+  .home-intro--landing .home-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 23rem);
+  }
+  .home-intro--landing .home-actions .site-button {
+    padding-inline: .5rem;
+    border-radius: 0;
+    text-align: center;
+  }
+  .home-intro--landing .home-hero-products {
+    justify-items: start;
+    gap: .15rem;
+    padding-top: .85rem;
+    border-top: 1px solid #ffffff46;
+    font-size: 1.1rem;
+  }
+  .home-intro--landing .home-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 .85rem;
+    padding-block: .5rem 0;
+    border-bottom: 0;
+  }
+  .home-intro--landing .home-overview a {
+    border: 0;
+    border-bottom: 1px solid #10294c26;
+    padding: .7rem .3rem;
+  }
+  .home-intro--landing .home-overview a:last-child { grid-column: 1 / -1; }
 }
 
 .home-service-route {
@@ -693,43 +748,8 @@ body {
   .home-services .home-service-shell { --service-sequence: 1; }
 }
 
-.home-page #contact[data-theme="home"] {
-  min-height: auto;
-  scroll-margin-top: var(--home-header-height);
-  padding: clamp(3.6rem, 7vw, 7rem) 0;
-  background: radial-gradient(ellipse at 14% 70%, #d1e0f2, transparent 58%), var(--home-tint);
-  color: var(--site-ink);
-}
-.home-page #contact[data-theme="home"]::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: clamp(2rem, 5vw, 4.7rem);
-  background: linear-gradient(var(--home-blue), #0751a026);
-}
+.contact-section { scroll-margin-top: var(--home-header-height); color: var(--site-ink); }
 .home-page .contact-shell { max-width: none; }
-.home-page .contact-intro h2 {
-  color: var(--home-navy);
-  font-weight: 600;
-  letter-spacing: -.055em;
-  line-height: 1.02;
-}
-.home-page .contact-intro p { color: var(--site-muted); }
-.home-page .contact-intro a[href^="mailto:"] {
-  color: var(--home-blue);
-  width: fit-content;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-.home-page .contact-check { background: var(--home-blue); }
-.home-page .contact-booking {
-  color: var(--home-blue);
-  border-color: #0751a066;
-  background: var(--home-white);
-}
-.home-page .contact-booking:hover { background: #e4effb; }
 .home-page .contact-form {
   background: var(--home-white);
   border: 1px solid #0751a033;
@@ -1443,12 +1463,11 @@ body {
 }
 
 .contact-page .home-intro::after { display: none; }
-.contact-page #contact[data-theme="home"] {
+.contact-section {
   padding-block: clamp(1rem, 3.4vw, 3.5rem);
   background: var(--home-white);
 }
-.contact-page #contact[data-theme="home"]::before { display: none; }
-.contact-page .contact-layout {
+.contact-section .contact-layout {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 0;
@@ -1488,9 +1507,9 @@ body {
 }
 .contact-methods { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .contact-methods a { color: var(--home-blue); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
-.contact-page .contact-visual-details .site-button { border-color: #0751a044; border-radius: 0; color: var(--home-blue); }
+.contact-section .contact-visual-details .site-button { border-color: #0751a044; border-radius: 0; color: var(--home-blue); }
 .contact-visual-details .site-button:hover { background: #e4effb; }
-.contact-page .contact-form {
+.contact-section .contact-form {
   display: grid;
   align-content: center;
   gap: .75rem;
@@ -1499,7 +1518,7 @@ body {
   border: 0;
   background: transparent;
 }
-.contact-page .contact-form > * { margin-block: 0; }
+.contact-section .contact-form > * { margin-block: 0; }
 .contact-form-heading { padding-bottom: .25rem; }
 .contact-form-heading h2 {
   max-width: 16ch;
@@ -1510,10 +1529,10 @@ body {
   line-height: 1.05;
 }
 .contact-form-heading p { margin-top: .7rem; color: var(--site-muted); line-height: 1.6; }
-.contact-page .contact-form :is(input, textarea) { padding-block: .55rem; background: var(--home-white); border-radius: 0; }
-.contact-page .contact-form textarea { min-height: 5.5rem; resize: vertical; }
-.contact-page .contact-form button[type="submit"] { border-radius: 0; }
+.contact-section .contact-form :is(input, textarea) { padding-block: .55rem; background: var(--home-white); border-radius: 0; }
+.contact-section .contact-form textarea { min-height: 5.5rem; resize: vertical; }
+.contact-section .contact-form button[type="submit"] { border-radius: 0; }
 @media (max-width: 52rem) {
-  .contact-page .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .contact-section .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .contact-visual { min-height: clamp(13rem, 42vw, 20rem); }
 }

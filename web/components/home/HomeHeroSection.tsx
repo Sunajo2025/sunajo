@@ -22,7 +22,7 @@ export default function HomeHeroSection() {
     const frame = frameRef.current;
     if (!intro || !frame) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 32rem)');
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 32rem) and (width > 48rem)');
     let pendingFrame = 0;
 
     const update = () => {
@@ -55,7 +55,7 @@ export default function HomeHeroSection() {
     };
   }, []);
   return (
-    <section ref={introRef} className="home-intro" aria-labelledby="home-title" data-stage="0">
+    <section ref={introRef} className="home-intro home-intro--landing" aria-labelledby="home-title" data-stage="0">
       <div ref={frameRef} className="home-intro-frame">
         <div className="home-hero">
           <div className="home-hero-art" aria-hidden="true">
@@ -64,7 +64,7 @@ export default function HomeHeroSection() {
           <div className="home-hero-copy">
             <h1 id="home-title">
               <span className="sr-only">Build, automate, and grow.</span>
-              <span className="home-tagline-static" aria-hidden="true">Build, automate,<br />and grow.</span>
+              <span className="home-tagline-static" aria-hidden="true">Build, automate,<br />{' '}and grow.</span>
               <span className="home-tagline-steps" aria-hidden="true">
                 {tagline.map((phrase, index) => <span key={phrase} data-phrase={index}>{phrase}</span>)}
               </span>

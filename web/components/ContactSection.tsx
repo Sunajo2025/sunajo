@@ -2,10 +2,9 @@
 
 import { useState, type FormEvent } from 'react';
 import ContactVisual from './contact/ContactVisual';
-import Link from 'next/link';
 import emailjs from 'emailjs-com';
 
-export default function ContactSection({ standalone = false }: { standalone?: boolean }) {
+export default function ContactSection() {
   const [selectedService, setSelectedService] = useState('');
   const [selectedBudget, setSelectedBudget] = useState('');
   const [formData, setFormData] = useState({
@@ -75,63 +74,19 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
     <section
       id="contact"
       aria-labelledby="contact-title"
-      data-theme="home"
-      className="relative overflow-hidden flex items-center py-16 sm:py-20 px-4 sm:px-8 bg-black"
+      className="contact-section"
     >
       <div className="contact-shell max-w-7xl mx-auto w-full z-10">
         <div className="contact-layout grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {standalone ? <ContactVisual /> : (
-          <div className="contact-intro space-y-6 sm:space-y-8 animate-slideUp">
-            <h2 id="contact-title" className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight">
-              Tell us about your<br />project
-            </h2>
-
-            {/* Bullet points */}
-            <div className="space-y-3 sm:space-y-4">
-              {[
-                'We will respond to you within 12 hours',
-                "We'll sign an NDA if requested",
-                'Access to dedicated consultant specialists',
-              ].map((text, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <div className="contact-check w-5 h-5 rounded-full bg-gradient-to-br from-royalblue to-white flex items-center justify-center mt-1 flex-shrink-0">
-                    <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="text-gray-300 text-sm sm:text-base">{text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-6 sm:pt-8 space-y-3 sm:space-y-4">
-              <a
-                href="mailto:info@sunajo.com"
-                className="text-white text-base sm:text-lg hover:text-royalblue transition-colors block"
-              >
-                info@sunajo.com
-              </a>
-
-              <div className="space-y-1 sm:space-y-2 text-gray-400 text-sm sm:text-base">
-                <p>Always busy and want to book</p>
-                <p>an exact time to call?</p>
-              </div>
-
-              <Link href="/calendly" className="site-button contact-booking">Book a free call</Link>
-            </div>
-          </div>
-
-          )}
+          <ContactVisual />
 
           {/* Right Column - Form */}
-          <div className={standalone ? 'contact-page-form' : 'animate-slideUp'} style={standalone ? undefined : { animationDelay: '0.2s' }}>
+          <div>
             <form className="contact-form space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
-              {standalone && (
-                <div className="contact-form-heading">
-                  <h2 id="contact-title">Tell us about your project.</h2>
-                  <p>Share your goals and any details that can help us understand the project.</p>
-                </div>
-              )}
+              <div className="contact-form-heading">
+                <h2 id="contact-title">Tell us about your project.</h2>
+                <p>Share your goals and any details that can help us understand the project.</p>
+              </div>
               {/* Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>

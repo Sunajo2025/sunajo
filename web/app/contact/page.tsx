@@ -8,7 +8,7 @@ export default function ContactPage() {
     <div className="home-page contact-page">
       <Navbar />
       <ContactHeroSection />
-      <ContactSection standalone />
+      <ContactSection />
       <Footer />
     </div>
   );
