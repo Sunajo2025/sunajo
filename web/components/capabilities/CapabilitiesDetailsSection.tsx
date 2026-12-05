@@ -1,123 +1,48 @@
-'use client';
+﻿import { serviceArtwork } from '@/components/services/serviceArtwork';
 
-export default function CapabilitiesContentSection() {
+const capabilities = [
+  {
+    title: 'Strategic thinking',
+    description: 'We learn what your business needs, then turn those goals into a plan for what to build, who it should serve, and how to measure progress.',
+    outline: 'M57 103V65l28-23 25 17 30-30 23 16v58z M57 103h106m-78 0V76m25 27V69m30 34V52 M52 64l5 1m103-36h14v14',
+  },
+  {
+    title: 'Creative design and development',
+    description: 'Designers and developers work together on responsive websites and applications that are easy to use and built to perform.',
+    outline: serviceArtwork.web,
+  },
+  {
+    title: 'Scalable technology',
+    description: 'We build with security and growth in mind so your tools can adapt as your team, customers, and requirements change.',
+    outline: serviceArtwork.ai,
+  },
+  {
+    title: 'Measurable impact',
+    description: 'We track performance, engagement, and growth to see what is working and where to improve.',
+    outline: serviceArtwork.marketing,
+  },
+];
+
+export default function CapabilitiesDetailsSection() {
   return (
-    <section id="capabilities-details" className="relative py-1O md:py-10 px-6 sm:px-10 lg:px-20 bg-black overflow-hidden text-white">
-      
-      {/* Background pattern & gradient (updated to match MobileAppDevelopmentSection) */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] opacity-30"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#000000]/40 to-[#000814]/90"></div>
-
-      {/* Main container */}
-      <div className="relative z-10 max-w-7xl mx-auto text-left space-y-12 md:space-y-16 animate-fadeUp">
-
-        {/* Section Heading */}
-        <div className="space-y-4 ">
-          <h2 
-            className="text-3xl md:text-5xl font-light leading-tight"
-            style={{ fontFamily: '"Poppins", sans-serif' }}
-          >
-            Our{' '}
-            <span
-              className="italic font-normal"
-              style={{
-                fontFamily: '"Playfair Display", serif',
-                background: 'linear-gradient(to right, royalblue, white)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Capabilities
-            </span>{' '}
-            that drive innovation
-          </h2>
-          <p 
-            className="text-gray-400 text-base md:text-lg max-w-3xl  font-light"
-            style={{ fontFamily: '"Inter", sans-serif' }}
-          >
-            We blend creativity, strategy, and technology to craft experiences that redefine digital excellence. 
-            Our approach focuses on results, ensuring that every product we deliver empowers your brand to stand tall in the modern market.
-          </p>
-        </div>
-
-        {/* Detailed Content */}
-        <div className="space-y-10">
-          <div className="space-y-4">
-            <h3 
-              className="text-2xl md:text-3xl font-light"
-              style={{ fontFamily: '"Poppins", sans-serif' }}
-            >
-              1. Strategic Thinking
-            </h3>
-            <p 
-              className="text-gray-400 text-base md:text-lg leading-relaxed max-w-4xl"
-              style={{ fontFamily: '"Inter", sans-serif' }}
-            >
-              Every project begins with understanding your goals. We analyze, plan, and develop strategies that align with your brand vision — ensuring every digital move is impactful and purposeful.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 
-              className="text-2xl md:text-3xl font-light"
-              style={{ fontFamily: '"Poppins", sans-serif' }}
-            >
-              2. Creative Design & Development
-            </h3>
-            <p 
-              className="text-gray-400 text-base md:text-lg leading-relaxed max-w-4xl"
-              style={{ fontFamily: '"Inter", sans-serif' }}
-            >
-              Our design and development teams collaborate to build visually engaging, performance-driven solutions. From interactive websites to dynamic applications, we merge form and function beautifully.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 
-              className="text-2xl md:text-3xl font-light"
-              style={{ fontFamily: '"Poppins", sans-serif' }}
-            >
-              3. Scalable Technology
-            </h3>
-            <p 
-              className="text-gray-400 text-base md:text-lg leading-relaxed max-w-4xl"
-              style={{ fontFamily: '"Inter", sans-serif' }}
-            >
-              We use cutting-edge technologies and frameworks to deliver scalable, secure, and future-ready solutions — ensuring your digital presence evolves with the ever-changing landscape.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 
-              className="text-2xl md:text-3xl font-light"
-              style={{ fontFamily: '"Poppins", sans-serif' }}
-            >
-              4. Measurable Impact
-            </h3>
-            <p 
-              className="text-gray-400 text-base md:text-lg leading-relaxed max-w-4xl"
-              style={{ fontFamily: '"Inter", sans-serif' }}
-            >
-              Beyond visuals and code, our focus is on results. We track performance, engagement, and growth metrics to ensure that your investment translates into real-world success.
-            </p>
-          </div>
-        </div>
+    <section id="capabilities-details" className="capabilities-details" aria-labelledby="capabilities-details-title">
+      <h2 id="capabilities-details-title">Core capabilities</h2>
+      <div className="capabilities-grid">
+        {capabilities.map(({ title, description, outline }) => (
+          <article className="capabilities-card" key={title}>
+            <div className="home-service-art" aria-hidden="true">
+              <svg viewBox="0 0 220 144" fill="none">
+                <circle cx="110" cy="72" r="56" className="home-service-art-halo" />
+                <path d={outline} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <div className="capabilities-card-copy">
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        ))}
       </div>
-
-      {/* Animations and fonts */}
-      <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap');
-
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(40px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animate-fadeUp {
-          animation: fadeUp 1.2s ease-out forwards;
-          opacity: 0;
-        }
-      `}</style>
     </section>
   );
 }

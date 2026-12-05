@@ -1,92 +1,23 @@
-'use client';
-
-import { X, Linkedin, Instagram } from 'lucide-react';
+﻿import Link from 'next/link';
 
 export default function ServicesHeroSection() {
   return (
-    <section className="relative h-80 md:h-90 lg:h-100 w-full flex items-end overflow-hidden text-white">
-      
-      {/* Background with gradient and subtle texture */}
-      <div 
-        className="absolute inset-0 z-0"
-        style={{
-          background: 'linear-gradient(135deg, #000000 0%, #1a1a2e 30%, royalblue 100%)',
-          backgroundImage: `
-            radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1px, transparent 1px), 
-            repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 4px),
-            linear-gradient(135deg, #000000, #0a0a0a)
-          `,
-          backgroundSize: '20px 20px',
-        }}
-      >
-        <div className="absolute inset-0 bg-black/25"></div>
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 w-full max-w-[85%] mx-auto flex flex-col sm:flex-row justify-between items-center sm:items-end text-center sm:text-left pb-8 md:pb-12">
-        
-        {/* Left Text */}
-        <div className="max-w-lg space-y-2">
-          <p 
-            className="text-2xl md:text-3xl lg:text-4xl font-light leading-snug"
-            style={{ fontFamily: '"Poppins", sans-serif' }}
-          >
-            Our{' '}
-            <span
-              className="font-normal"
-              style={{
-                background: 'linear-gradient(to right, royalblue, white)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Services
-            </span>{' '}
-            <br className="hidden sm:block" />
-            crafted to empower your business
-          </p>
-
-          <p className="text-sm md:text-base text-gray-400 font-light max-w-md mx-auto sm:mx-0">
-            From web development to digital innovation, we deliver tailored solutions that drive real growth.
-          </p>
+    <section className="home-intro" aria-labelledby="services-title">
+      <div className="home-hero services-hero">
+        <div className="home-hero-art" aria-hidden="true">
+          <div className="home-hero-ribbon" />
         </div>
-
-        {/* Right Side Social Icons (hidden on mobile) */}
-        <div className="hidden sm:flex flex-col items-end space-y-2">
-          <span className="text-sm text-gray-400 mr-1">Connect With Us!</span>
-          
-          <div className="flex gap-2">
-            <a
-              href="https://x.com/sunajo_official?t=dekSagTwMSEr_V-HQDLIwg&s=08"
-              aria-label="Follow us on X"
-              className="w-8 h-8 flex items-center justify-center rounded-md bg-white text-slate-900 transition-colors hover:bg-[#4169E1] hover:text-white"
-            >
-              <X className="w-4 h-4" />
-            </a>
-            
-          <a
-              href="https://www.linkedin.com/company/sunajo2025/"
-              aria-label="Follow us on LinkedIn"
-              className="w-8 h-8 flex items-center justify-center rounded-md bg-white text-slate-900 transition-colors hover:bg-[#4169E1] hover:text-white"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-            
-            <a
-              href="https://www.instagram.com/sunajo.in/tagged/?hl=en"
-              aria-label="Follow us on Instagram"
-              className="w-8 h-8 flex items-center justify-center rounded-md bg-white text-slate-900 transition-colors hover:bg-[#4169E1] hover:text-white"
-            >
-              <Instagram className="w-4 h-4" />
-            </a>
+        <div className="home-hero-copy">
+          <h1 id="services-title">Services</h1>
+          <p className="home-hero-description">
+            Build the software your business needs, automate repetitive work, and reach more customers.
+          </p>
+          <div className="home-actions">
+            <a href="#services-overview" className="site-button site-button-outline">Explore services</a>
+            <Link href="/contact#contact" className="site-button site-button-primary">Start a project</Link>
           </div>
         </div>
       </div>
-
-      {/* Font import */}
-      <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
-      `}</style>
     </section>
   );
 }

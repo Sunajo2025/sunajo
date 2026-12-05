@@ -1,17 +1,15 @@
-import Navbar from '@/components/NavBar'
-import Footer from '@/components/Footer'
-import ContactHeroSection from '@/components/contact/ContactHeroSection'
-import ContactCTASection from '@/components/capabilities/ContactCTASection'
-import ContactSection from '@/components/ContactSection'
+import Navbar from '@/components/NavBar';
+import Footer from '@/components/Footer';
+import ContactHeroSection from '@/components/contact/ContactHeroSection';
+import ContactSection from '@/components/ContactSection';
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="home-page contact-page">
       <Navbar />
-       <ContactHeroSection/>
-       <ContactSection/>
+      <ContactHeroSection />
+      <ContactSection standalone />
       <Footer />
-    </>
-  )
+    </div>
+  );
 }
-

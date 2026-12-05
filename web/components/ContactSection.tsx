@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
+import ContactVisual from './contact/ContactVisual';
+import Link from 'next/link';
 import emailjs from 'emailjs-com';
 
-export default function ContactSection() {
+export default function ContactSection({ standalone = false }: { standalone?: boolean }) {
   const [selectedService, setSelectedService] = useState('');
   const [selectedBudget, setSelectedBudget] = useState('');
   const [formData, setFormData] = useState({
@@ -71,32 +71,18 @@ export default function ContactSection() {
     }
   };
 
-  const handleScrollToNext = () => {
-    const nextSection = document.getElementById('footer');
-    if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const router = useRouter();
-
-  const handleNavigateToCalendly = () => {
-    router.push('/calendly');
-  };
-
   return (
     <section
       id="contact"
-      className="min-h-[100svh] relative overflow-hidden flex items-center py-16 sm:py-20 px-4 sm:px-8 bg-black"
+      aria-labelledby="contact-title"
+      data-theme="home"
+      className="relative overflow-hidden flex items-center py-16 sm:py-20 px-4 sm:px-8 bg-black"
     >
-      {/* Background gradient overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50"></div>
-      <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#001233]/30 via-transparent to-transparent"></div>
-      <div className="absolute -bottom-20 right-1/3 w-96 h-96 bg-royalblue/10 blur-3xl rounded-full animate-pulse-slow"></div>
-
-      <div className="max-w-7xl mx-auto w-full z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left Column */}
-          <div className="space-y-6 sm:space-y-8 animate-slideUp">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight">
+      <div className="contact-shell max-w-7xl mx-auto w-full z-10">
+        <div className="contact-layout grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          {standalone ? <ContactVisual /> : (
+          <div className="contact-intro space-y-6 sm:space-y-8 animate-slideUp">
+            <h2 id="contact-title" className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight">
               Tell us about your<br />project
             </h2>
 
@@ -108,7 +94,7 @@ export default function ContactSection() {
                 'Access to dedicated consultant specialists',
               ].map((text, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-gradient-to-br from-royalblue to-white flex items-center justify-center mt-1 flex-shrink-0">
+                  <div className="contact-check w-5 h-5 rounded-full bg-gradient-to-br from-royalblue to-white flex items-center justify-center mt-1 flex-shrink-0">
                     <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
@@ -131,77 +117,27 @@ export default function ContactSection() {
                 <p>an exact time to call?</p>
               </div>
 
-              {/* Book a free call button */}
-              <div
-      className="w-full md:w-auto flex justify-start animate-slideUp pt-3 sm:pt-4"
-      style={{ animationDelay: '0.4s' }}
-    >
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={handleNavigateToCalendly}
-        className="cursor-pointer relative inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-medium transition transform text-sm sm:text-base tracking-wide group overflow-visible"
-        style={{
-          background: 'linear-gradient(to right, royalblue, black)',
-          fontFamily: '"Inter", system-ui, sans-serif',
-        }}
-      >
-        <div
-          className="absolute inset-0 rounded-full overflow-hidden pointer-events-none"
-          style={{ padding: '2px' }}
-        >
-          <div className="absolute inset-0 animate-border-rotate">
-            <div
-              className="absolute w-16 h-full"
-              style={{
-                background:
-                  'linear-gradient(90deg, transparent, white, rgba(65, 105, 225, 0.9), transparent)',
-                filter: 'blur(8px)',
-              }}
-            />
-          </div>
-          <div
-            className="absolute inset-[2px] rounded-full"
-            style={{
-              background: 'linear-gradient(to right, royalblue, black)',
-            }}
-          />
-        </div>
-
-        <span
-          className="z-10 relative"
-          style={{
-            background: 'linear-gradient(to right, white, royalblue)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            fontWeight: '600',
-          }}
-        >
-          Book a free call
-        </span>
-        <span
-          className="z-10 relative transition-transform group-hover:translate-x-1"
-          style={{
-            background: 'linear-gradient(to right, white, royalblue)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          →
-        </span>
-      </motion.button>
-    </div>
+              <Link href="/calendly" className="site-button contact-booking">Book a free call</Link>
             </div>
           </div>
 
+          )}
+
           {/* Right Column - Form */}
-          <div className="animate-slideUp" style={{ animationDelay: '0.2s' }}>
-            <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
+          <div className={standalone ? 'contact-page-form' : 'animate-slideUp'} style={standalone ? undefined : { animationDelay: '0.2s' }}>
+            <form className="contact-form space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
+              {standalone && (
+                <div className="contact-form-heading">
+                  <h2 id="contact-title">Tell us about your project.</h2>
+                  <p>Share your goals and any details that can help us understand the project.</p>
+                </div>
+              )}
               {/* Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
-                  <label className="text-white text-sm sm:text-base mb-2 block">Full name*</label>
+                  <label htmlFor="contact-name" className="text-white text-sm sm:text-base mb-2 block">Full name*</label>
                   <input
+                    id="contact-name" autoComplete="name"
                     type="text"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -211,8 +147,9 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label className="text-white text-sm sm:text-base mb-2 block">Email*</label>
+                  <label htmlFor="contact-email" className="text-white text-sm sm:text-base mb-2 block">Email*</label>
                   <input
+                    id="contact-email" autoComplete="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -226,8 +163,9 @@ export default function ContactSection() {
               {/* Company Name & Phone Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
-                  <label className="text-white text-sm sm:text-base mb-2 block">Company Name*</label>
+                  <label htmlFor="contact-company" className="text-white text-sm sm:text-base mb-2 block">Company Name*</label>
                   <input
+                    id="contact-company" autoComplete="organization"
                     type="text"
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
@@ -237,8 +175,9 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label className="text-white text-sm sm:text-base mb-2 block">Phone Number*</label>
+                  <label htmlFor="contact-phone" className="text-white text-sm sm:text-base mb-2 block">Phone Number*</label>
                   <input
+                    id="contact-phone" autoComplete="tel"
                     type="tel"
                     value={formData.phoneNumber}
                     onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
@@ -251,8 +190,9 @@ export default function ContactSection() {
 
               {/* Project Details */}
               <div>
-                <label className="text-white text-sm sm:text-base mb-2 block">Project details*</label>
+                <label htmlFor="contact-details" className="text-white text-sm sm:text-base mb-2 block">Project details*</label>
                 <textarea
+                    id="contact-details" autoComplete="off"
                   rows={4}
                   value={formData.projectDetails}
                   onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
@@ -281,7 +221,7 @@ export default function ContactSection() {
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    Get you soon!
+                    Inquiry sent
                   </span>
                 ) : (
                   'Submit inquiry'
@@ -307,18 +247,6 @@ export default function ContactSection() {
         .animate-slideUp {
           animation: slideUp 0.8s ease-out forwards;
           opacity: 0;
-        }
-
-        @keyframes border-rotate {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(400%);
-          }
-        }
-        .animate-border-rotate {
-          animation: border-rotate 3s linear infinite;
         }
 
         @keyframes spin {

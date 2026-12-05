@@ -1,15 +1,16 @@
-'use client';
-
-import { Riple } from 'react-loading-indicators';
+﻿import Image from 'next/image';
 
 export default function PageLoader() {
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/90 backdrop-blur-lg z-[9999]">
-      <Riple
-        color="#4169E1"
-        size="large"
-        textColor="#ffffff"
-      />
+    <div className="page-loader" role="status">
+      <div className="home-hero-art" aria-hidden="true">
+        <div className="home-hero-ribbon" />
+      </div>
+      <div className="page-loader-content" aria-hidden="true">
+        <Image src="/logo.png" alt="" width={120} height={40} />
+        <div className="page-loader-track" />
+      </div>
+      <span className="sr-only">Loading page</span>
     </div>
   );
 }

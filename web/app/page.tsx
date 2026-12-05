@@ -1,16 +1,17 @@
-import ContactSection from "@/components/ContactSection"
-import HomeHeroSection from "../components/home/HomeHeroSection"
-import Navbar from '../components/NavBar'
-import Footer from "@/components/Footer"
-
+import ContactSection from '@/components/ContactSection';
+import HomeHeroSection from '@/components/home/HomeHeroSection';
+import HomeServicesSection from '@/components/home/HomeServicesSection';
+import Navbar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 
 export default function HomePage() {
   return (
-    <>
-     <Navbar/>
+    <div className="home-page">
+      <Navbar />
       <HomeHeroSection />
-      <ContactSection/>
-      <Footer/>
-    </>
-  )
+      <HomeServicesSection />
+      <ContactSection />
+      <Footer />
+    </div>
+  );
 }

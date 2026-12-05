@@ -4,12 +4,14 @@ import './globals.css'
 import { Raleway, Poppins } from 'next/font/google'
 
 const raleway = Raleway({
+  variable: '--font-raleway',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
 })
 
 const poppins = Poppins({
+  variable: '--font-poppins',
   subsets: ['latin'],
   weight: ['400', '500'],
   style: ['normal', 'italic'],
@@ -152,7 +154,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="apple-touch-icon" href="/sunajo_icon.png" />
       </head>
       <body
-        className={`${raleway.className} ${poppins.className} bg-[#0a1420] text-white antialiased`}
+        className={`${raleway.className} ${poppins.className} ${raleway.variable} ${poppins.variable} bg-[#0a1420] text-white antialiased`}
         suppressHydrationWarning
       >
         <PageTransitionLoader />
